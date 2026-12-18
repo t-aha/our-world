@@ -13,17 +13,17 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://https://ourworld.band/">
+    <meta property="og:url" content="https://ourworld.band/">
     <meta property="og:title" content="Our World - Houston Jam Band | Live Music & Psychedelic Rock">
     <meta property="og:description" content="Houston's premier jam band creating improvised psychedelic rock, funk, and experimental soundscapes. Every show is a unique musical journey.">
-    <meta property="og:image" content="https://yourwebsite.com/og-image.jpg">
+    <meta property="og:image" content="https://ourworld.band/main.png">
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://https://ourworld.band/">
+    <meta property="twitter:url" content="https://ourworld.band/">
     <meta property="twitter:title" content="Our World - Houston Jam Band">
     <meta property="twitter:description" content="Houston's premier jam band creating improvised psychedelic rock, funk, and experimental soundscapes.">
-    <meta property="twitter:image" content="https://yourwebsite.com/og-image.jpg">
+    <meta property="twitter:image" content="https://ourworld.band/main.png">
     
     <!-- Structured Data for Google -->
     <script type="application/ld+json">
@@ -196,7 +196,7 @@
             bottom: 0;
             width: 100%;
             height: 100%;
-            object-fit: fill;
+            object-fit: cover;
             z-index: 1;
         }
 
@@ -264,6 +264,16 @@
             text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
         }
 
+        .hero-location {
+            font-size: clamp(1rem, 2.2vw, 1.4rem);
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+            margin-top: 0.75rem;
+        }
+
         .scroll-indicator {
             position: absolute;
             bottom: 2rem;
@@ -323,6 +333,7 @@
             max-width: 1200px;
             margin: 0 auto;
             position: relative;
+            scroll-margin-top: 70px;
         }
 
         section::before {
@@ -368,9 +379,37 @@
             margin-bottom: 1.5rem;
         }
 
+        .about-photo {
+            width: 100%;
+            max-width: 720px;
+            display: block;
+            margin: 0.5rem auto 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
         /* Media Section */
         #media {
             background: var(--dark);
+        }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
         }
 
         .media-grid {
@@ -407,8 +446,130 @@
             padding: 1rem;
         }
 
+        .media-item.audio-enhanced {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.9rem;
+        }
+
+        .media-item.audio-enhanced:hover {
+            transform: translateY(-6px);
+        }
+
+        .media-item.is-playing {
+            border-color: var(--accent);
+            box-shadow: 0 12px 35px rgba(253, 197, 0, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .audio-play-btn {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .audio-play-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.45);
+        }
+
+        .audio-progress-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        .audio-seek {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(
+                to right,
+                var(--accent) 0%,
+                var(--primary) var(--progress, 0%),
+                rgba(255, 255, 255, 0.16) var(--progress, 0%),
+                rgba(255, 255, 255, 0.16) 100%
+            );
+            outline: none;
+            cursor: pointer;
+        }
+
+        .audio-seek::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--dark);
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .audio-seek::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .audio-seek::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--dark);
+            cursor: pointer;
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: rgba(234, 234, 234, 0.7);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .audio-mute-btn {
+            background: transparent;
+            border: none;
+            color: rgba(234, 234, 234, 0.75);
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 0.35rem;
+            transition: color 0.2s ease;
+        }
+
+        .audio-mute-btn:hover {
+            color: var(--accent);
+        }
+
         .media-caption {
-            padding: 1rem;
+            padding: 0.25rem 0.5rem;
             font-size: 1rem;
             color: var(--light);
             text-align: center;
@@ -481,6 +642,84 @@
             background: rgba(0, 0, 0, 0.25);
             border-radius: 8px;
             display: block;
+            cursor: zoom-in;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .show-poster:hover {
+            transform: scale(1.02);
+            filter: brightness(1.06);
+        }
+
+        /* Poster Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(10, 10, 22, 0.88);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            max-width: min(92vw, 760px);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 82vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .lightbox-caption {
+            color: var(--light);
+            font-size: 1rem;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: rgba(26, 26, 46, 0.9);
+            color: var(--light);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--primary);
+            border-color: var(--accent);
+            transform: scale(1.08);
         }
 
         .show-btn {
@@ -729,7 +968,7 @@
         <div class="hero-content">
             <p class="tagline">WELCOME TO</p>
             <h1 class="band-name">OUR WORLD</h1>
-            <sub class="tagline">Houston, TX</sub>
+            <p class="hero-location">Houston, TX</p>
         </div>
         <div class="hero-social">
             <a href="https://www.instagram.com/our_world_houston" target="_blank" rel="noopener" aria-label="Instagram" class="fa">
@@ -741,7 +980,7 @@
             <a href="mailto:ourworldhouston@gmail.com" aria-label="Email" class="fa">
                 <i class="fas fa-envelope"></i>
             </a>
-            <a href="https://www.youtube.com/@OurWorld-the-band" aria-label="YouTube" class="fa">
+            <a href="https://www.youtube.com/@OurWorld-the-band" target="_blank" rel="noopener" aria-label="YouTube" class="fa">
                 <i class="fab fa-youtube"></i>
             </a>
         </div>
@@ -752,7 +991,7 @@
         <h2>About Us</h2>
         <div class="about-content">
             <p>Our World is bringing the jam band scene to Houston, seamlessly blending psychedelic rock, country, funk, blues, and trance.</p>
-             <img src="media/ourworld3.jpeg" alt="Band Photo" width="110%%"><br>
+            <img class="about-photo" src="media/ourworld3.jpeg" alt="Band Photo">
             <p>Our sound is inspired from bands such as Phish, moe., SCI, Goose, Pink Floyd, the Grateful Dead, Spafford, Moses Guest, Widespread Panic, Blues Traveler and more.</p>
         </div>
     </section>
@@ -760,8 +999,8 @@
     <!-- Media Section -->
     <section id="media">
         <h2>Media</h2>
-        <div style="display: flex; justify-content: center;">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/TGybHyh7jNc?si=5qmwdyDUQ4P-2LVU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/TGybHyh7jNc?si=5qmwdyDUQ4P-2LVU" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="media-grid">
             <!-- Example Photo -->
@@ -861,6 +1100,22 @@
 
         <h2>Previous Shows</h2>
         <div class="shows-grid">
+            <div class="show-item">
+                <div class="show-header">
+                    <div class="show-date">
+                        <div>NOV</div>
+                        <div>28</div>
+                    </div>
+                    <div class="show-details">
+                        <h3>8th Wonder Brewery</h3>
+                        <div class="show-location">2202 Dallas St, Houston, TX 77003</div>
+                        <p><b>7 PM - 10 PM</b></p>
+                    </div>
+                </div>
+                <img class="show-poster" src="media/8th wonder 2026-11-28.jpg" alt="8th Wonder Brewery Show Poster">
+                <a href="https://8thwonder.com/" target="_blank" rel="noopener" class="show-btn">Site</a>
+            </div>
+
             <div class="show-item">
                 <div class="show-header">
                     <div class="show-date">
@@ -1014,15 +1269,188 @@
         <p>&copy; 2026 Our World. All rights reserved.</p>
     </footer>
 
+    <!-- Poster Lightbox Modal -->
+    <div id="poster-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged show poster">
+        <button type="button" class="lightbox-close" aria-label="Close enlarged poster">&times;</button>
+        <div class="lightbox-content">
+            <img class="lightbox-img" src="" alt="">
+            <div class="lightbox-caption"></div>
+        </div>
+    </div>
+
     <script>
-        // Slow down the hero video playback
         document.addEventListener('DOMContentLoaded', function() {
+            // Slow down the hero video playback if present
             const heroVideo = document.getElementById('hero-video');
             if (heroVideo) {
-                // Set playback rate to 50% speed (0.5)
-                // You can adjust this value: 0.25 = 25% speed, 0.5 = 50% speed, 0.75 = 75% speed
                 heroVideo.playbackRate = 0.5;
             }
+
+            // Format seconds into M:SS
+            function formatTime(seconds) {
+                if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return mins + ':' + (secs < 10 ? '0' : '') + secs;
+            }
+
+            // Enhance audio elements with custom themed players
+            const allAudio = Array.from(document.querySelectorAll('.media-item audio'));
+            allAudio.forEach(function(audio) {
+                const item = audio.closest('.media-item');
+                if (!item) return;
+
+                audio.removeAttribute('controls');
+                audio.preload = 'metadata';
+                item.classList.add('audio-enhanced');
+
+                const player = document.createElement('div');
+                player.className = 'audio-player';
+
+                const playBtn = document.createElement('button');
+                playBtn.type = 'button';
+                playBtn.className = 'audio-play-btn';
+                playBtn.setAttribute('aria-label', 'Play track');
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+
+                const progressWrap = document.createElement('div');
+                progressWrap.className = 'audio-progress-wrap';
+
+                const seek = document.createElement('input');
+                seek.type = 'range';
+                seek.className = 'audio-seek';
+                seek.min = 0;
+                seek.max = 100;
+                seek.step = 0.1;
+                seek.value = 0;
+                seek.setAttribute('aria-label', 'Seek audio');
+
+                const timeRow = document.createElement('div');
+                timeRow.className = 'audio-time';
+                const currentEl = document.createElement('span');
+                currentEl.textContent = '0:00';
+                const durationEl = document.createElement('span');
+                durationEl.textContent = '0:00';
+                timeRow.appendChild(currentEl);
+                timeRow.appendChild(durationEl);
+
+                progressWrap.appendChild(seek);
+                progressWrap.appendChild(timeRow);
+
+                const muteBtn = document.createElement('button');
+                muteBtn.type = 'button';
+                muteBtn.className = 'audio-mute-btn';
+                muteBtn.setAttribute('aria-label', 'Mute track');
+                muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+
+                player.appendChild(playBtn);
+                player.appendChild(progressWrap);
+                player.appendChild(muteBtn);
+
+                item.insertBefore(player, audio);
+
+                function syncProgress() {
+                    const duration = audio.duration || 0;
+                    const pct = duration > 0 ? (audio.currentTime / duration) * 100 : 0;
+                    seek.value = pct;
+                    seek.style.setProperty('--progress', pct + '%');
+                    currentEl.textContent = formatTime(audio.currentTime);
+                    if (duration > 0) {
+                        durationEl.textContent = formatTime(duration);
+                    }
+                }
+
+                playBtn.addEventListener('click', function() {
+                    if (audio.paused) {
+                        allAudio.forEach(function(other) {
+                            if (other !== audio && !other.paused) {
+                                other.pause();
+                            }
+                        });
+                        audio.play();
+                    } else {
+                        audio.pause();
+                    }
+                });
+
+                seek.addEventListener('input', function() {
+                    if (audio.duration) {
+                        audio.currentTime = (seek.value / 100) * audio.duration;
+                        seek.style.setProperty('--progress', seek.value + '%');
+                    }
+                });
+
+                muteBtn.addEventListener('click', function() {
+                    audio.muted = !audio.muted;
+                    muteBtn.innerHTML = audio.muted
+                        ? '<i class="fas fa-volume-mute"></i>'
+                        : '<i class="fas fa-volume-up"></i>';
+                    muteBtn.setAttribute('aria-label', audio.muted ? 'Unmute track' : 'Mute track');
+                });
+
+                audio.addEventListener('loadedmetadata', syncProgress);
+                audio.addEventListener('timeupdate', syncProgress);
+                audio.addEventListener('play', function() {
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    playBtn.setAttribute('aria-label', 'Pause track');
+                    item.classList.add('is-playing');
+                });
+                audio.addEventListener('pause', function() {
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    playBtn.setAttribute('aria-label', 'Play track');
+                    item.classList.remove('is-playing');
+                });
+                audio.addEventListener('ended', function() {
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    playBtn.setAttribute('aria-label', 'Play track');
+                    item.classList.remove('is-playing');
+                });
+            });
+
+            // Poster lightbox modal
+            const lightbox = document.getElementById('poster-lightbox');
+            const lightboxImg = lightbox.querySelector('.lightbox-img');
+            const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+            const lightboxClose = lightbox.querySelector('.lightbox-close');
+            const showsSection = document.getElementById('shows');
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            if (showsSection) {
+                showsSection.addEventListener('click', function(e) {
+                    const poster = e.target.closest('.show-poster');
+                    if (!poster) return;
+
+                    lightboxImg.src = poster.src;
+                    lightboxImg.alt = poster.alt || 'Show Poster';
+
+                    const card = poster.closest('.show-item');
+                    const title = card ? card.querySelector('h3') : null;
+                    const dateEl = card ? card.querySelector('.show-date') : null;
+                    const dateText = dateEl ? dateEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                    lightboxCaption.textContent = title
+                        ? (dateText ? title.textContent + ' — ' + dateText : title.textContent)
+                        : '';
+
+                    lightbox.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                    closeLightbox();
+                }
+            });
         });
     </script>
 </body>
